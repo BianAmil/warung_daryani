@@ -13,11 +13,11 @@
             theme: {
                 extend: {
                     colors: {
-                        cream: '#F7F5EE',
-                        sage: '#ECEBE1',
-                        forest: '#1E392A',
+                        cream: '{{ $s['color_cream'] ?? '#F7F5EE' }}',
+                        sage: '{{ $s['color_sage'] ?? '#ECEBE1' }}',
+                        forest: '{{ $s['color_forest'] ?? '#1E392A' }}',
                         'forest-dark': '#162B1F',
-                        olive: '#5C655D',
+                        olive: '{{ $s['color_olive'] ?? '#5C655D' }}',
                         leaf: '#82C341',
                     },
                     fontFamily: {
@@ -108,24 +108,24 @@
 
             <!-- 3x2 Product Grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-12">
-                @foreach ($products as $slug => $item)
+                @foreach ($products as $item)
                 <div class="space-y-4 group">
-                    <a href="{{ url('/produk/' . $slug) }}" class="block rounded-2xl overflow-hidden bg-sage aspect-[4/3]">
+                    <a href="{{ url('/produk/' . $item->slug) }}" class="block rounded-2xl overflow-hidden bg-sage aspect-[4/3]">
                         <img
-                            src="{{ $item['image'] }}"
-                            alt="{{ $item['name'] }}"
+                            src="{{ $item->image_url }}"
+                            alt="{{ $item->name }}"
                             class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                         >
                     </a>
                     <div class="space-y-2">
-                        <p class="text-[10px] font-semibold tracking-[0.2em] uppercase text-olive">{{ $item['category'] }}</p>
-                        <h3 class="font-serif text-xl font-bold text-forest">{{ $item['name'] }}</h3>
+                        <p class="text-[10px] font-semibold tracking-[0.2em] uppercase text-olive">{{ $item->category }}</p>
+                        <h3 class="font-serif text-xl font-bold text-forest">{{ $item->name }}</h3>
                         <p class="text-xs sm:text-sm leading-relaxed text-olive">
-                            {{ $item['short_desc'] }}
+                            {{ $item->short_desc }}
                         </p>
                     </div>
                     <div class="pt-1">
-                        <a href="{{ url('/produk/' . $slug) }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full {{ $loop->first ? 'bg-forest text-cream hover:bg-forest-dark' : 'border border-forest/20 text-forest hover:bg-sage' }} text-xs font-semibold transition-colors">
+                        <a href="{{ url('/produk/' . $item->slug) }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full {{ $loop->first ? 'bg-forest text-cream hover:bg-forest-dark' : 'border border-forest/20 text-forest hover:bg-sage' }} text-xs font-semibold transition-colors">
                             <span>Lihat detail</span>
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />

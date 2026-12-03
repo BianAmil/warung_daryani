@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $product['name'] }} — Daryani Store</title>
+    <title>{{ $product->name }} — {{ $s['brand_name'] ?? 'Daryani Store' }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,11 +13,11 @@
             theme: {
                 extend: {
                     colors: {
-                        cream: '#F7F5EE',
-                        sage: '#ECEBE1',
-                        forest: '#1E392A',
+                        cream: '{{ $s['color_cream'] ?? '#F7F5EE' }}',
+                        sage: '{{ $s['color_sage'] ?? '#ECEBE1' }}',
+                        forest: '{{ $s['color_forest'] ?? '#1E392A' }}',
                         'forest-dark': '#162B1F',
-                        olive: '#5C655D',
+                        olive: '{{ $s['color_olive'] ?? '#5C655D' }}',
                         leaf: '#82C341',
                     },
                     fontFamily: {
@@ -68,9 +68,9 @@
                 <p class="text-[11px] text-olive">
                     <a href="{{ url('/produk') }}" class="hover:underline">Katalog</a>
                     <span class="mx-1.5">/</span>
-                    <span>{{ $product['category_label'] }}</span>
+                    <span>{{ $product->category_label }}</span>
                     <span class="mx-1.5">/</span>
-                    <span class="text-forest font-medium">{{ $product['name'] }}</span>
+                    <span class="text-forest font-medium">{{ $product->name }}</span>
                 </p>
             </div>
 
@@ -80,17 +80,17 @@
                 <div class="lg:col-span-6 space-y-4">
                     <div class="rounded-2xl overflow-hidden bg-sage aspect-[4/3] shadow-sm">
                         <img
-                            src="{{ $product['image'] }}"
-                            alt="{{ $product['name'] }}"
+                            src="{{ $product->image_url }}"
+                            alt="{{ $product->name }}"
                             class="w-full h-full object-cover"
                         >
                     </div>
                     <div class="grid grid-cols-2 gap-4">
-                        @foreach ($product['thumbs'] as $thumb)
+                        @foreach ($product->thumbs ?? [] as $thumb)
                         <div class="rounded-xl overflow-hidden bg-sage aspect-[16/10]">
                             <img
                                 src="{{ $thumb }}"
-                                alt="{{ $product['name'] }}"
+                                alt="{{ $product->name }}"
                                 class="w-full h-full object-cover"
                             >
                         </div>
@@ -105,13 +105,13 @@
                 <div class="lg:col-span-6 lg:pt-2 space-y-6">
                     <div class="space-y-3">
                         <p class="text-[10px] font-semibold tracking-[0.2em] uppercase text-olive">
-                            {{ $product['category'] }} / CONTOH PRODUK
+                            {{ $product->category }} / CONTOH PRODUK
                         </p>
                         <h1 class="font-serif text-4xl sm:text-5xl font-bold leading-[1.12] tracking-tight text-forest">
-                            {{ $product['name'] }}
+                            {{ $product->name }}
                         </h1>
                         <p class="text-sm sm:text-[15px] leading-relaxed text-olive max-w-lg">
-                            {{ $product['hero_desc'] }}
+                            {{ $product->hero_desc }}
                         </p>
                     </div>
 
@@ -124,7 +124,7 @@
                         </div>
 
                         <div class="space-y-2.5">
-                            <a href="https://wa.me/6285803553515?text={{ urlencode('Halo Daryani Store, saya ingin memesan ' . $product['name']) }}" target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-forest text-cream text-xs font-semibold hover:bg-forest-dark transition-colors shadow-sm">
+                            <a href="https://wa.me/{{ $s['whatsapp_number'] ?? '6285803553515' }}?text={{ urlencode('Halo ' . ($s['brand_name'] ?? 'Daryani Store') . ', saya ingin memesan ' . $product->name) }}" target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-forest text-cream text-xs font-semibold hover:bg-forest-dark transition-colors shadow-sm">
                                 <span>Pesan via WhatsApp</span>
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
@@ -153,10 +153,10 @@
                         Deskripsi dan cara pakai
                     </h2>
                     <p class="text-xs sm:text-sm leading-relaxed text-olive">
-                        {{ $product['usage_intro'] }}
+                        {{ $product->usage_intro }}
                     </p>
                     <ol class="space-y-2.5 pt-1">
-                        @foreach ($product['steps'] as $index => $step)
+                        @foreach ($product->steps ?? [] as $index => $step)
                         <li class="flex items-start gap-3 text-xs sm:text-sm text-forest">
                             <span class="font-semibold text-olive shrink-0">{{ sprintf('%02d', $index + 1) }}</span>
                             <span>{{ $step }}</span>
@@ -164,7 +164,7 @@
                         @endforeach
                     </ol>
                     <p class="text-[11px] text-olive pt-2">
-                        {{ $product['storage_note'] }}
+                        {{ $product->storage_note }}
                     </p>
                 </div>
 
@@ -174,7 +174,7 @@
                         Spesifikasi
                     </h3>
                     <div class="divide-y divide-forest/10 border-t border-b border-forest/10">
-                        @foreach ($product['specs'] as $label => $value)
+                        @foreach ($product->specs ?? [] as $label => $value)
                         <div class="py-3.5 flex items-center justify-between gap-4 text-xs sm:text-sm">
                             <span class="font-medium text-forest">{{ $label }}</span>
                             <span class="text-olive text-right">{{ $value }}</span>
@@ -245,10 +245,10 @@
                 </div>
 
                 <div class="lg:col-span-7 divide-y divide-forest/10">
-                    @foreach ($product['faqs'] as $faq)
+                    @foreach ($product->faqs ?? [] as $faq)
                     <div class="py-5 first:pt-0 space-y-1.5">
-                        <h3 class="text-xs sm:text-sm font-semibold text-forest">{{ $faq['q'] }}</h3>
-                        <p class="text-xs sm:text-sm leading-relaxed text-olive">{{ $faq['a'] }}</p>
+                        <h3 class="text-xs sm:text-sm font-semibold text-forest">{{ $faq['q'] ?? '' }}</h3>
+                        <p class="text-xs sm:text-sm leading-relaxed text-olive">{{ $faq['a'] ?? '' }}</p>
                     </div>
                     @endforeach
                 </div>
